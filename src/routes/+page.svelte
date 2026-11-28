@@ -1,20 +1,20 @@
 <script lang="ts">
   /* hero gif imports */
-  import blacksf from "#lib/thumbnails/blacksf-pt1-topper.gif";
-  import blacksf2 from "#lib/thumbnails/blacksf-pt2-topper.gif";
-  import powellst from "#lib/thumbnails/powellst.gif";
-  import aibayarea from "#lib/thumbnails/aibayarea.gif";
-  import psychholds from "#lib/thumbnails/psychholds.gif";
-  import blacksfdemographics from "#lib/thumbnails/blacksf-pt2-demographics.gif";
-  import cafaultsmap from "#lib/thumbnails/cafaultsmap.gif";
-  import cafaulttypes from "#lib/thumbnails/cafaulttypes.gif";
-  import crapt1dataviz from "#lib/thumbnails/cra-pt1-dv.gif";
-  import covidwastewater from "#lib/thumbnails/covid-wastewater.gif";
-  import koreancomfortfood from "#lib/thumbnails/koreancomfortfood.gif";
-  import birdmigration from "#lib/thumbnails/birdmigration.gif";
-  import satellites from "#lib/thumbnails/satellites.gif";
-  import airbnbsf from "#lib/thumbnails/airbnbsf.gif";
-  import aigovusage from "#lib/thumbnails/aigovusage.gif";
+  import blacksf from "#lib/thumbnails/blacksf-pt1-topper.mp4";
+  import blacksf2 from "#lib/thumbnails/blacksf-pt2-topper.mp4";
+  import powellst from "#lib/thumbnails/powellst.mp4";
+  import aibayarea from "#lib/thumbnails/aibayarea.mp4";
+  // import psychholds from "#lib/thumbnails/psychholds.mp4";
+  import blacksfdemographics from "#lib/thumbnails/blacksf-pt2-demographics.mp4";
+  import cafaultsmap from "#lib/thumbnails/cafaultsmap.mp4";
+  import cafaulttypes from "#lib/thumbnails/cafaulttypes.mp4";
+  import crapt1dataviz from "#lib/thumbnails/cra-pt1-dv.mp4";
+  import covidwastewater from "#lib/thumbnails/covid-wastewater.mp4";
+  import koreancomfortfood from "#lib/thumbnails/koreancomfortfood.mp4";
+  import birdmigration from "#lib/thumbnails/birdmigration.mp4";
+  import satellites from "#lib/thumbnails/satellites.mp4";
+  import airbnbsf from "#lib/thumbnails/airbnbsf.mp4";
+  import aigovusage from "#lib/thumbnails/aigovusage.mp4";
   import explicitlicenses from "#lib/thumbnails/explicit-license-plates.png";
 
   /** note specific**/
@@ -99,11 +99,11 @@
           image: covidwastewater,
           alt: "From 2019 to 2024, the state cited for-profit psychiatric hospitals over 17 potentially preventable deaths, 77 improper restraints or seclusion of patients and 128 physical or sexual assaults of patients",
         },
-        {
-          id: "psychholds",
-          image: psychholds,
-          alt: "From 2019 to 2024, the state cited for-profit psychiatric hospitals over 17 potentially preventable deaths, 77 improper restraints or seclusion of patients and 128 physical or sexual assaults of patients",
-        },
+        // {
+        //   id: "psychholds",
+        //   image: psychholds,
+        //   alt: "From 2019 to 2024, the state cited for-profit psychiatric hospitals over 17 potentially preventable deaths, 77 improper restraints or seclusion of patients and 128 physical or sexual assaults of patients",
+        // },
         {
           id: "clean-records",
           image: crapt1dataviz,
@@ -137,15 +137,15 @@
           image: cafaulttypes,
           alt: "In California, there are several different types of faults, with one of the most common being strike-slip faults. These faults occur when two blocks of rock slide past each other horizontally, often resulting in earthquakes. Another type is the reverse fault, where an overlying piece of rock is pushed upward relative to the diving block. Each fault type has distinct characteristics and can significantly impact the surrounding landscape and communities.",
         },
-        {
-          id: "explicitlicenses",
-          image: explicitlicenses,
-          title:
-            "These license plates were deemed too lewd for the California DMV",
-          description:
-            "Want to tell the world you’re “RACIST”? Taunt the car you pass on the highway to “KSMYAS5”? Force passersby to read “69MMHMM”? Not on the California Department of Motor Vehicles’ watch. The DMV rejected almost 7,000 requests for personalized plates in the first eight months of 2023. The Chronicle obtained the data for a look at some of the more surprising rejections, many of which are indeed frown-worthy.",
-          alt: "A pile of real license plate combos that were rejected by the California DMV, including, but not limited to: KSMYAS5, THTBCH, NOFXXX, ANXS AF and RACIST",
-        },
+        // {
+        //   id: "explicitlicenses",
+        //   image: explicitlicenses,
+        //   title:
+        //     "These license plates were deemed too lewd for the California DMV",
+        //   description:
+        //     "Want to tell the world you’re “RACIST”? Taunt the car you pass on the highway to “KSMYAS5”? Force passersby to read “69MMHMM”? Not on the California Department of Motor Vehicles’ watch. The DMV rejected almost 7,000 requests for personalized plates in the first eight months of 2023. The Chronicle obtained the data for a look at some of the more surprising rejections, many of which are indeed frown-worthy.",
+        //   alt: "A pile of real license plate combos that were rejected by the California DMV, including, but not limited to: KSMYAS5, THTBCH, NOFXXX, ANXS AF and RACIST",
+        // },
       ],
     },
     {
@@ -262,29 +262,29 @@
               {/each}
             </ul>
           </li>
-          <!-- modal after clicking on each note -->
-          {#if visible}
-            <dialog
-              bind:this={dialog}
-              class="modal backdrop-blur"
-              onclose={closeModal}
-            >
-              <h2 class="projectTitle">
-                {selectedNoteTitle}
-              </h2>
-              <div
-                class="projectDesc"
-                dangerouslySetInnerHTML={{
-                  __html: `<p>${selectedNoteDesc}</p>`,
-                }}
-              ></div>
-              <button class="closeModal" type="button" onclick={closeModal}
-                >x</button
-              >
-            </dialog>
-          {/if}
         {/each}
       </ul>
+      <!-- modal after clicking on each note -->
+      {#if visible}
+        <dialog
+          bind:this={dialog}
+          class="modal backdrop-blur"
+          onclose={closeModal}
+        >
+          <h2 class="projectTitle">
+            {selectedNoteTitle}
+          </h2>
+          <div
+            class="projectDesc"
+            dangerouslySetInnerHTML={{
+              __html: `<p>${selectedNoteDesc}</p>`,
+            }}
+          ></div>
+          <button class="closeModal" type="button" onclick={closeModal}
+            >x</button
+          >
+        </dialog>
+      {/if}
     </div>
   </div>
   <div class="footer">
@@ -586,6 +586,7 @@
     flex: 0 0 50vw; /* setting base size of each section to 50vw */
     margin: 0 auto;
     /* why is there so much space between website header and notesContainer */
+    overflow-y: auto;
     margin-top: -3rem;
 
     /* for debugging */

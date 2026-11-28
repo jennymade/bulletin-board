@@ -21,7 +21,18 @@
 </script>
 
 <li class="note {category}">
-  <div
+  <video
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="none"
+    aria-hidden="true"
+    aria-label={note.alt ?? ""}
+  >
+    <source src={note.image} type="video/mp4" />
+  </video>
+  <!-- <div
     class="noteContent"
     tabindex="0"
     type="button"
@@ -32,14 +43,14 @@
     {#if note.image}
       <img src={note.image} alt={note.alt ?? ""} />
     {/if}
-  </div>
+  </div> -->
 
-  <div class="fold {category}">
+  <!-- <div class="fold {category}">
     <div class="innerTriangle">
       <span>click!</span>
     </div>
     <div class="outerTriangle"></div>
-  </div>
+  </div> -->
 </li>
 
 <style>
@@ -113,6 +124,13 @@
     line-height: 1;
   }
 
+  .note > video {
+    object-fit: contain;
+    filter: var(--noteFilter);
+    width: calc(var(--noteWidth) * var(--noteVisibility));
+    height: calc(var(--noteHeight) * var(--noteVisibility));
+  }
+
   .noteContent {
     text-align: center;
     position: absolute;
@@ -130,13 +148,13 @@
     outline: inherit;
   }
 
-  .noteContent > img {
-    /* object fit isn't working for some reason */
-    object-fit: contain;
+  /* .noteContent > img { */
+  /* object fit isn't working for some reason */
+  /* object-fit: contain;
     filter: var(--noteFilter);
     width: calc(var(--noteWidth) * var(--noteVisibility));
     height: calc(var(--noteHeight) * var(--noteVisibility));
-  }
+  } */
 
   /* styling for the fold microanimation specifically */
 
