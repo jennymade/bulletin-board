@@ -219,9 +219,9 @@
     <div>
       <h1>
         <!--use jenny kwon or jennymade?-->
-        <span class="jennyfont">jenny kwon</span><span class="definition"
-          >they/them</span
-        >
+        <span class="jennyfont">jenny kwon</span><span class="definition">
+          they/them
+        </span>
       </h1>
     </div>
     <p>
@@ -231,8 +231,9 @@
     <p class="socialLinks">
       <a
         href="https://drive.google.com/file/d/1wZH1PEBVWHrw-L12Tg9NLdPZ7PnK-dnR/view?usp=sharing"
-        >resume</a
-      > <span class="interpunctStar">✶</span>
+      >
+        resume
+      </a> <span class="interpunctStar">✶</span>
       <a href="https://www.linkedin.com/in/kwonjs/">linkedin</a>
     </p>
   </div>
@@ -249,7 +250,9 @@
         {#each sections as section (section.category)}
           <li class="{section.category} notesContainer">
             <h2 class="sectionHed">
-              {section.heading}<span>{section.symbol}</span>
+              <a class={section.category} href="#">{section.heading}</a><span>
+                {section.symbol}
+              </span>
             </h2>
 
             <ul>
@@ -280,9 +283,9 @@
               __html: `<p>${selectedNoteDesc}</p>`,
             }}
           ></div>
-          <button class="closeModal" type="button" onclick={closeModal}
-            >x</button
-          >
+          <button class="closeModal" type="button" onclick={closeModal}>
+            x
+          </button>
         </dialog>
       {/if}
     </div>
@@ -292,8 +295,10 @@
       let's collaborate: <span
         title="click to copy my email!"
         class="email"
-        onclick={copyEmailToClipboard}>kwonjseo at gmail dot com</span
-      ><span id="copyIndicator">copied!</span>
+        onclick={copyEmailToClipboard}
+      >
+        kwonjseo at gmail dot com
+      </span><span id="copyIndicator">copied!</span>
     </div>
     <div class="madewithsvelte">made with love and svelte</div>
   </div>
@@ -339,6 +344,38 @@
 
   :global(body) {
     cursor: none;
+  }
+
+  /* styling for all links on portfolio page */
+  a {
+    text-decoration: none;
+    color: #000;
+  }
+
+  a:active,
+  a:hover,
+  a:focus {
+    text-decoration-style: wavy;
+    text-decoration-line: underline;
+    text-decoration-thickness: 2.5px;
+    text-underline-offset: 1px;
+    text-decoration-skip-ink: auto;
+
+    &.design {
+      text-decoration-color: var(--designFold);
+    }
+
+    &.dataviz {
+      text-decoration-color: var(--datavizFold);
+    }
+
+    &.illustration {
+      text-decoration-color: var(--illoFold);
+    }
+
+    &.research {
+      text-decoration-color: var(--researchFold);
+    }
   }
 
   .whiteBoard {
@@ -586,7 +623,7 @@
     flex: 0 0 50vw; /* setting base size of each section to 50vw */
     margin: 0 auto;
     /* why is there so much space between website header and notesContainer */
-    overflow-y: auto;
+    /* overflow-y: auto; */
     margin-top: -3rem;
 
     /* for debugging */

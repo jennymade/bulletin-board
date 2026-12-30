@@ -29,6 +29,7 @@
     preload="none"
     aria-hidden="true"
     aria-label={note.alt ?? ""}
+    onclick={activate}
   >
     <source src={note.image} type="video/mp4" />
   </video>
@@ -129,6 +130,12 @@
     filter: var(--noteFilter);
     width: calc(var(--noteWidth) * var(--noteVisibility));
     height: calc(var(--noteHeight) * var(--noteVisibility));
+  }
+
+  .note:focus,
+  .note:active {
+    filter: drop-shadow(-10px -10px 10px #ccc);
+    outline: 3px dashed #000;
   }
 
   .noteContent {
